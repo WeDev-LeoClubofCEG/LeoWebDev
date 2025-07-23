@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import "./Navbar.css";
-import logo from "../assets/leo-logo.png";
+import logo from "../assets/leo logo blue.png";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);

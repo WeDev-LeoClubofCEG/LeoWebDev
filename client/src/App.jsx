@@ -1,4 +1,3 @@
-// client/src/App.jsx
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/NavBar.jsx";
 import Home from "./pages/Home";
@@ -9,12 +8,13 @@ import QuestionBank from "./pages/QuestionBank";
 import OurTeam from "./pages/OurTeam";
 import Library from "./pages/Library";
 import Contact from "./pages/Contact";
+import './App.css';
 
 const App = () => {
   return (
     <Router>
       <Navbar />
-      <div style={{ padding: "20px" }}>
+      <div className="main-content"> {/* 👈 Add this wrapper */}
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<AboutUs />} />

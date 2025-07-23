@@ -1,0 +1,156 @@
+:root {
+  --primary: #2F527A;
+  --secondary: #3D6A9F;
+  --accent: #5284BD;
+  --light-blue: #779ECB;
+  --pale-blue: #9CBBd9;
+  --very-light-blue: #C1D3E7;
+  --sky-white: #E6EDF5;
+  --navy-overlay: rgba(0, 31, 63, 0.97);
+  --text-light: #ffffff;
+  --text-dark: #001F3F;
+}
+
+/* === Global Home Container === */
+.home-container {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* === Purpose Section === */
+.purpose-section {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+  padding: 20px 20px 20px; /* 👈 Pushes content below navbar */
+  text-align: center;
+}
+
+.purpose-content {
+  max-width: 1100px;
+  animation: fadeIn 1.5s ease-in-out;
+  text-align: center;
+}
+
+.purpose-content h1 {
+  font-size: 3rem;
+  margin-bottom: 30px;
+}
+
+.purpose-content p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  white-space: pre-line;
+  text-align: justify;
+
+}
+
+/* === Gallery Section === */
+.gallery-section {
+  width: 100%;
+  color: var(--text-dark);
+  padding: 20px 20px;
+  text-align: center;
+}
+
+.gallery-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 0 10px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* === Achievements Section === */
+.achievements-section {
+  width: 100%;
+  background-color: var(--very-light-blue);
+  padding: 20px 20px;
+  text-align: center;
+}
+
+.achievements-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  color: var(--text-dark);
+}
+
+.achievements-section ul {
+  list-style: none;
+  padding: 0;
+  font-size: 1.1rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.achievements-section li {
+  margin: 15px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* === Animations === */
+@keyframes fadeIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}
+
+/* === Responsive Media Queries === */
+@media (max-width: 1200px) {
+  .purpose-content h1 {
+    font-size: 2.8rem;
+  }
+  .purpose-content p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .purpose-content h1 {
+    font-size: 2.2rem;
+  }
+  .purpose-content p {
+    font-size: 0.95rem;
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .purpose-content h1 {
+    font-size: 1.8rem;
+  }
+  .purpose-content p {
+    font-size: 0.9rem;
+  }
+}
