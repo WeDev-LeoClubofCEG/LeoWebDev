@@ -1,0 +1,44 @@
+import { useState } from "react";
+import { NavLink } from "react-router-dom";
+import "./Navbar.css";
+import logo from "../assets/leo-logo.png";
+
+const Navbar = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const toggleMenu = () => setMenuOpen(!menuOpen);
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <nav className="nav-container">
+      <div className="nav-left">
+        <img src={logo} alt="Leo Logo" className="logo" />
+        <span className="brand-text">Leo Club of CEG</span>
+      </div>
+
+      {/* ✅ Navigation Links */}
+      <div className={`nav-links ${menuOpen ? "active" : ""}`}>
+        <NavLink to="/" onClick={closeMenu} end>Home</NavLink>
+        <NavLink to="/about" onClick={closeMenu}>About Us</NavLink>
+        <NavLink to="/events" onClick={closeMenu}>Events</NavLink>
+        <NavLink to="/activities" onClick={closeMenu}>Activities</NavLink>
+        <NavLink to="/question-bank" onClick={closeMenu}>Question Bank</NavLink>
+        <NavLink to="/our-team" onClick={closeMenu}>Our Team</NavLink>
+        <NavLink to="/library" onClick={closeMenu}>Library</NavLink>
+        <NavLink to="/contact" onClick={closeMenu}>Contact</NavLink>
+      </div>
+
+      {/* ✅ Hamburger */}
+      <div
+        className={`hamburger ${menuOpen ? "open" : ""}`}
+        onClick={toggleMenu}
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  );
+};
+
+export default Navbar;
