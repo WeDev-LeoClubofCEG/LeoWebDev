@@ -1,67 +1,79 @@
 :root {
-  --primary: #2F527A;
-  --secondary: #3D6A9F;
-  --accent: #5284BD;
-  --light-blue: #779ECB;
-  --pale-blue: #9CBBd9;
-  --very-light-blue: #C1D3E7;
-  --sky-white: #E6EDF5;
-  --navy-overlay: rgba(0, 31, 63, 0.97);
+  --primary: #1e1a3a;
+  --secondary: #2d245c;
+  --accent: #5C5CFF;
+  --glow: #00f0ff;
   --text-light: #ffffff;
-  --text-dark: #001F3F;
+  --text-dark: #0f0f1f;
+  --overlay: rgba(0, 0, 0, 0.6);
 }
 
-/* === Global Home Container === */
-.home-container {
-  width: 100%;
+/* === Global === */
+body {
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--primary);
+  color: var(--text-light);
 }
 
-/* === Purpose Section === */
-.purpose-section {
+.home-container {
   width: 100%;
+  overflow-x: hidden;
+}
+
+/* === Purpose Section (Hero) === */
+.purpose-section {
+  background: radial-gradient(ellipse at top, var(--secondary), var(--primary));
   min-height: 100vh;
-  background: linear-gradient(to right, var(--primary), var(--secondary));
   display: flex;
-  align-items: center;
   justify-content: center;
-  color: var(--text-light);
-  padding: 20px 20px 20px; /* 👈 Pushes content below navbar */
+  align-items: center;
+  padding: 40px 20px;
   text-align: center;
+  color: var(--text-light);
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.7);
 }
 
 .purpose-content {
   max-width: 1100px;
   animation: fadeIn 1.5s ease-in-out;
-  text-align: center;
 }
 
 .purpose-content h1 {
-  font-size: 3rem;
+  font-size: 3.2rem;
+  color: var(--glow);
+  text-shadow: 0 0 15px var(--glow);
   margin-bottom: 30px;
+}
+
+.purpose-content h4 {
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: #ccccff;
+  margin-bottom: 20px;
 }
 
 .purpose-content p {
   font-size: 1.1rem;
   line-height: 1.8;
-  white-space: pre-line;
+  color: #d3d3f3;
   text-align: justify;
-
 }
 
 /* === Gallery Section === */
 .gallery-section {
-  width: 100%;
-  color: var(--text-dark);
-  padding: 20px 20px;
+  background: var(--primary);
+  color: var(--text-light);
+  padding: 40px 20px;
   text-align: center;
 }
 
 .gallery-section h2 {
   font-size: 2.5rem;
   margin-bottom: 30px;
+  color: var(--glow);
+  text-shadow: 0 0 10px var(--glow);
 }
 
 .gallery-grid {
@@ -79,78 +91,205 @@
 
 .gallery-grid img:hover {
   transform: scale(1.05);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 0 20px var(--glow);
 }
 
 /* === Achievements Section === */
 .achievements-section {
-  width: 100%;
-  background-color: var(--very-light-blue);
-  padding: 20px 20px;
+  background: #0f0f2e;
+  padding: 60px 20px;
   text-align: center;
 }
 
 .achievements-section h2 {
   font-size: 2.5rem;
+  color: var(--glow);
   margin-bottom: 30px;
-  color: var(--text-dark);
+  text-shadow: 0 0 10px var(--glow);
 }
 
 .achievements-section ul {
   list-style: none;
   padding: 0;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   max-width: 800px;
   margin: 0 auto;
+  color: #e0e0ff;
 }
 
 .achievements-section li {
   margin: 15px 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  justify-content: center;
 }
 
-/* === Animations === */
+/* === Animation === */
 @keyframes fadeIn {
   from {
-    transform: translateY(20px);
     opacity: 0;
+    transform: translateY(30px);
   }
   to {
-    transform: translateY(0px);
     opacity: 1;
+    transform: translateY(0px);
   }
 }
 
-/* === Responsive Media Queries === */
-@media (max-width: 1200px) {
+/* === Responsive === */
+@media (max-width: 768px) {
   .purpose-content h1 {
-    font-size: 2.8rem;
+    font-size: 2.4rem;
   }
+
+  .purpose-content h4 {
+    font-size: 1.2rem;
+  }
+
   .purpose-content p {
     font-size: 1rem;
   }
 }
+/* === Typewriter Hero Section === */
+.leo-typewriter-section {
+  width: 100%;
+  height: 30vh;
+  background: radial-gradient(circle at center, #1e1a3a, #0d0d1a);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+  will-change: transform, opacity;
+}
+
+.leo-typewriter h1 {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid white;
+  font-size: 3.2rem;
+  color: white;
+  text-shadow: 0 0 10px white, 0 0 20px white;
+  animation: typing 2.8s steps(20, end), blink 0.7s step-end infinite;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+@keyframes typing {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 16ch;
+  }
+}
+
+@keyframes blink {
+  from, to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: white;
+  }
+}
+/* === Responsive Enhancements === */
+@media (max-width: 1024px) {
+  .purpose-content h1 {
+    font-size: 2.6rem;
+  }
+
+  .leo-typewriter h1 {
+    font-size: 2.6rem;
+  }
+
+  .leo-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}
 
 @media (max-width: 768px) {
+  .leo-typewriter-section {
+    height: auto;
+    padding: 60px 20px;
+  }
+
+  .leo-typewriter h1 {
+    font-size: 2.2rem;
+  }
+
+  .leo-subtitle {
+    font-size: 1rem;
+  }
+
   .purpose-content h1 {
     font-size: 2.2rem;
   }
+
+  .purpose-content h4 {
+    font-size: 1.1rem;
+  }
+
   .purpose-content p {
     font-size: 0.95rem;
   }
+
+  .achievements-section h2,
+  .gallery-section h2 {
+    font-size: 2rem;
+  }
+
+  .achievements-section ul {
+    font-size: 1rem;
+  }
+
   .gallery-grid {
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 480px) {
+  .leo-typewriter h1 {
+    font-size: 1.8rem;
+  }
+
+  .leo-subtitle {
+    font-size: 0.9rem;
+  }
+
   .purpose-content h1 {
     font-size: 1.8rem;
   }
+
+  .purpose-content h4 {
+    font-size: 1rem;
+  }
+
   .purpose-content p {
     font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .achievements-section h2,
+  .gallery-section h2 {
+    font-size: 1.7rem;
+  }
+
+  .achievements-section ul {
+    font-size: 0.95rem;
   }
 }
+.purpose-section,
+.achievements-section,
+.gallery-section {
+  padding: 60px 20px;
+}
+
+@media (max-width: 480px) {
+  .purpose-section,
+  .achievements-section,
+  .gallery-section {
+    padding: 40px 15px;
+  }
+}
+
