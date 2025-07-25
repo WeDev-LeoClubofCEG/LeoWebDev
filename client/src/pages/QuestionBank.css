@@ -1,0 +1,64 @@
+:root {
+  --primary-bg: #1e1a3a;
+  --card-bg: #2d245c;
+  --accent: #7f5af0;
+  --light-accent: #d9b3ff;
+  --text-light: #ffffff;
+  --text-muted: #bbbbdd;
+  --glow: rgba(127, 90, 240, 0.6);
+}
+
+.question-bank {
+  padding: 3rem 1rem;
+  background: var(--primary-bg);
+  min-height: 100vh;
+  color: var(--text-light);
+  text-align: center;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.qb-title {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: var(--light-accent);
+  text-shadow: 0 0 12px var(--glow);
+}
+
+.folder-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding: 1rem;
+}
+
+.folder-card {
+  background: var(--card-bg);
+  border: 1px solid var(--glow);
+  backdrop-filter: blur(10px);
+  width: 220px;
+  height: 160px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px var(--glow);
+  text-decoration: none;
+  color: var(--text-light);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.folder-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 25px var(--accent), 0 0 15px var(--glow);
+  background: var(--accent);
+  color: var(--primary-bg);
+}
+
+.folder-name {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}

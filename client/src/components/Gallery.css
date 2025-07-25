@@ -1,22 +1,135 @@
 .gallery-section {
-  padding: 2rem;
+  background: #000;
+  color: #fff;
   text-align: center;
-  background-color: #f8f8f8;
-}
-
-.carousel-container {
-  display: flex;
-  justify-content: center;
-  gap: 1.5rem;
-  margin-top: 2rem;
+  padding: 2rem 1rem;
+  min-height: fit-content;
   overflow: hidden;
 }
 
-.carousel-image {
-  width: 250px;
-  height: 180px;
+/* --- 3D Coverflow Layout --- */
+.coverflow-container {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  margin: 2rem auto;
+  height: 360px;
+  perspective: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coverflow-image {
+  position: absolute;
+  width: 240px;
+  height: 320px;
   object-fit: cover;
   border-radius: 12px;
-  transition: transform 0.5s;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 1s ease;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  z-index: 0;
+}
+
+.coverflow-image.center {
+  transform: translateX(0) scale(1.05);
+  opacity: 1;
+  z-index: 3;
+}
+.coverflow-image.left {
+  transform: translateX(-260px) rotateY(40deg) scale(0.9);
+  opacity: 0.7;
+  z-index: 2;
+}
+.coverflow-image.right {
+  transform: translateX(260px) rotateY(-40deg) scale(0.9);
+  opacity: 0.7;
+  z-index: 2;
+}
+.coverflow-image.back {
+  opacity: 0;
+  transform: scale(0.4);
+  z-index: 1;
+}
+
+/* --- View All Button --- */
+.view-all-btn {
+  margin-top: 2rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border: none;
+  background-color: #5c5cff;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.view-all-btn:hover {
+  background-color: #7a7aff;
+}
+
+/* --- Tile View --- */
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem 1rem;
+  justify-items: center;
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.tile-img {
+  width: 100%;
+  max-width: 280px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 8px 16px rgba(255, 255, 255, 0.1);
+  transition: transform 0.4s ease;
+}
+.tile-img:hover {
+  transform: scale(1.05);
+}
+
+/* --- Mobile Adjustments: Keep All 3 Images Visible --- */
+@media (max-width: 768px) {
+  .coverflow-container {
+    height: 300px;
+    max-width: 100%;
+  }
+
+  .coverflow-image {
+    width: 160px;
+    height: 220px;
+  }
+
+  .coverflow-image.left {
+    transform: translateX(-180px) rotateY(35deg) scale(0.85);
+  }
+
+  .coverflow-image.right {
+    transform: translateX(180px) rotateY(-35deg) scale(0.85);
+  }
+}
+
+@media (max-width: 480px) {
+  .coverflow-container {
+    height: 260px;
+  }
+
+  .coverflow-image {
+    width: 140px;
+    height: 180px;
+  }
+
+  .coverflow-image.left {
+    transform: translateX(-150px) rotateY(30deg) scale(0.8);
+  }
+
+  .coverflow-image.right {
+    transform: translateX(150px) rotateY(-30deg) scale(0.8);
+  }
 }
