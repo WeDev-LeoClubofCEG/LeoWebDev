@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './Gallery.css';
 
 // Auto-import all images
-const imageModules = import.meta.glob('../assets/gallery/*.{jpg,jpeg,png}', {
+const imageModules = import.meta.glob('../assets/gallery/*.{jpg,jpeg,png,webp}', {
   eager: true,
   as: 'url',
 });
