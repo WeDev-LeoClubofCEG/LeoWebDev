@@ -13,12 +13,6 @@ for (const path in galleryImages) {
 
 const eventsData = [
   {
-    id: '5s',
-    title: '5S Implementation',
-    description: `One of the many more ambitious initiatives of LEO Club of CEG — to become an ISO 9000 certified organization through improving workplace efficiency by eliminating all kinds of waste — was set into throttle by implementing 5S (Sort, Set, Shine, Standardize and Sustain). The club members collectively organized the files and folders, disposed of unwanted articles, and sorted the library books in an orderly manner to reduce the time involved in searching the books.`,
-    images: ['s1.png', 's2.png','s3.png'],
-  },
-  {
     id: 'she',
     title: 'She – The Hope',
     description: `Held as a meaningful prelude to the Installation Ceremony, "She the Hope" was a powerful celebration of strength, resilience, and inspiration. This event brought together passionate voices from within our own college, including student board members, who shared thought-provoking insights on gender equality, personal growth, and emotional well-being. This event aimed to light the thoughts of men on Women’s safety. They were motivated to write their thoughts in sticky notes and the girl members of the club elected the best one.`,
