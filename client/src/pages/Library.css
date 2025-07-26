@@ -11,15 +11,19 @@
 .library-container {
   background-color: var(--primary-bg);
   min-height: 100vh;
-  padding: 2rem;
+  padding: 2rem 4%;
   font-family: 'Poppins', sans-serif;
   color: var(--text-light);
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .library-title {
   font-size: 2.5rem;
   text-align: center;
-  margin: 3rem 0 2rem;
+  margin: 2.5rem 0 1.5rem;
   color: var(--light-accent);
   font-family: 'Cinzel', serif;
   letter-spacing: 2px;
@@ -31,7 +35,8 @@
   display: block;
   margin: 0 auto 2rem auto;
   padding: 0.6rem 1.2rem;
-  width: 60%;
+  width: 100%;
+  max-width: 500px;
   border-radius: 10px;
   border: none;
   background-color: var(--card-bg);
@@ -49,11 +54,13 @@
 .table-wrapper {
   background: rgba(45, 36, 92, 0.8);
   border-radius: 20px;
-  padding: 1.5rem;
+  padding: 1.5rem 2rem;
   backdrop-filter: blur(10px);
   box-shadow: 0 0 15px var(--glow);
-  width: 80%;
+  width: 100%;
+  max-width: 960px;
   margin: 0 auto;
+  overflow-x: auto;
 }
 
 .book-table {
@@ -65,7 +72,7 @@
 
 .book-table th,
 .book-table td {
-  padding: 1rem;
+  padding: 0.8rem;
   border-bottom: 1px solid var(--light-accent);
   text-align: left;
 }
@@ -89,6 +96,62 @@
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
-.library-container {
-  backdrop-filter: blur(6px);
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 1024px) {
+  .library-title {
+    font-size: 2.2rem;
+  }
+
+  .book-table th,
+  .book-table td {
+    padding: 0.7rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .library-title {
+    font-size: 2rem;
+  }
+
+  .search-bar {
+    font-size: 0.95rem;
+    max-width: 90%;
+  }
+
+  .table-wrapper {
+    padding: 1rem 1.2rem;
+  }
+
+  .book-table {
+    font-size: 0.9rem;
+  }
+
+  .book-table th {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .library-title {
+    font-size: 1.6rem;
+  }
+
+  .search-bar {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .book-table {
+    font-size: 0.85rem;
+  }
+
+  .book-table th {
+    font-size: 0.95rem;
+  }
+
+  .table-wrapper {
+    padding: 1rem;
+  }
 }
