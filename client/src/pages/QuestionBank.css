@@ -1,64 +1,112 @@
 :root {
   --primary-bg: #1e1a3a;
-  --card-bg: #2d245c;
+  --card-bg: rgba(255, 255, 255, 0.06);
   --accent: #7f5af0;
-  --light-accent: #d9b3ff;
+  --light-accent: #e6d1ff;
   --text-light: #ffffff;
   --text-muted: #bbbbdd;
-  --glow: rgba(127, 90, 240, 0.6);
+  --glow: rgba(127, 90, 240, 0.4);
+  --gradient-glow: linear-gradient(135deg, #7f5af0, #a37cf0, #d9b3ff);
 }
 
 .question-bank {
-  padding: 3rem 1rem;
-  background: var(--primary-bg);
+  background: linear-gradient(rgba(30, 26, 58, 0.88), rgba(30, 26, 58, 0.88)),
+              url('../assets/bg.jpg') no-repeat center center fixed;
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+
   min-height: 100vh;
+  width: 100%;
+  padding: 3rem 1rem;
   color: var(--text-light);
   text-align: center;
-  font-family: "Segoe UI", sans-serif;
+  font-family: "Poppins", sans-serif;
+  position: relative;
+  overflow-x: hidden;
+  box-sizing: border-box;
 }
+
 
 .qb-title {
   font-size: 2.5rem;
-  margin-bottom: 2rem;
+  text-align: center;
+  margin: 3rem 0 2rem;
   color: var(--light-accent);
-  text-shadow: 0 0 12px var(--glow);
+  font-family: 'Cinzel', serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
 }
 
 .folder-grid {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 2rem;
+  gap: 2.5rem;
   padding: 1rem;
 }
 
 .folder-card {
+  position: relative;
+  width: 240px;
+  height: 180px;
   background: var(--card-bg);
-  border: 1px solid var(--glow);
-  backdrop-filter: blur(10px);
-  width: 220px;
-  height: 160px;
   border-radius: 20px;
-  box-shadow: 0 0 20px var(--glow);
-  text-decoration: none;
-  color: var(--text-light);
-  transition: all 0.3s ease;
+  padding: 1.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
+  color: var(--text-light);
+  text-decoration: none;
+  overflow: hidden;
+  transition: 0.4s ease;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 20px rgba(127, 90, 240, 0.1);
+}
+
+.folder-card::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -40%;
+  width: 180%;
+  height: 180%;
+  background: var(--gradient-glow);
+  opacity: 0.1;
+  filter: blur(60px);
+  z-index: 0;
+  transform: rotate(30deg);
+  transition: opacity 0.3s;
+}
+
+.folder-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  border: 1.5px solid transparent;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.01));
+  pointer-events: none;
+  z-index: 1;
 }
 
 .folder-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 0 25px var(--accent), 0 0 15px var(--glow);
-  background: var(--accent);
-  color: var(--primary-bg);
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 0 25px var(--glow), 0 0 10px rgba(255, 255, 255, 0.05);
+}
+
+.folder-card:hover::before {
+  opacity: 0.25;
 }
 
 .folder-name {
-  font-size: 1.3rem;
+  font-size: 1.4rem;
   font-weight: 600;
-  letter-spacing: 1px;
-  transition: color 0.3s ease;
+  letter-spacing: 1.2px;
+  z-index: 2;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
 }

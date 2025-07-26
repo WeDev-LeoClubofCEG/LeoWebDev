@@ -2,7 +2,7 @@
   --primary: #1e1a3a;
   --secondary: #2d245c;
   --accent: #5C5CFF;
-  --glow: #00f0ff;
+  --glow: #1500ff;
   --text-light: #ffffff;
   --text-dark: #0f0f1f;
   --overlay: rgba(0, 0, 0, 0.6);
@@ -113,10 +113,11 @@ body {
 }
 
 .purpose-content h1 {
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  color: var(--glow);
-  text-shadow: 0 0 15px var(--glow);
-  margin-bottom: 30px;
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  color: var(--light-purple);
+  margin-bottom: 50px;
+  font-family: 'cintzel';
+  text-shadow: 0 0 10px var(--light-purple);
 }
 
 .purpose-content h4 {
@@ -141,9 +142,10 @@ body {
 
 .gallery-section h2 {
   font-size: clamp(2rem, 4vw, 2.5rem);
-  margin-bottom: 30px;
-  color: var(--glow);
-  text-shadow: 0 0 10px var(--glow);
+  color: var(--light-purple);
+  margin-bottom: 50px;
+  font-family: 'cintzel';
+  text-shadow: 0 0 10px var(--light-purple);
 }
 
 .gallery-grid {
@@ -164,42 +166,148 @@ body {
   box-shadow: 0 0 20px var(--glow);
 }
 
-/* === Achievements Section === */
+:root {
+  --deep-purple: #1e1a3a;
+  --light-purple: #8f9eff;
+  --card-bg: #2a235d;
+  --text-light: #e0e0ff;
+  --violet: #a78bfa;
+  --pink: #f472b6;
+  --indigo: #6366f1;
+  --blue: #60a5fa;
+}
+
 .achievements-section {
-  background: #0f0f2e;
+  background: var(--deep-purple);
+  background-image: 
+    repeating-linear-gradient(60deg, rgba(143, 158, 255, 0.05) 0, rgba(143, 158, 255, 0.05) 1px, transparent 1px, transparent 20px),
+    repeating-linear-gradient(120deg, rgba(143, 158, 255, 0.05) 0, rgba(143, 158, 255, 0.05) 1px, transparent 1px, transparent 20px);
+  background-size: 40px 35px;
   padding: 60px 20px;
   text-align: center;
+  position: relative;
+  z-index: 1;
 }
+
 
 .achievements-section h2 {
   font-size: clamp(2rem, 4vw, 2.5rem);
-  color: var(--glow);
-  margin-bottom: 30px;
-  text-shadow: 0 0 10px var(--glow);
+  color: var(--light-purple);
+  margin-bottom: 50px;
+  font-family: 'cintzel';
+  text-shadow: 0 0 10px var(--light-purple);
 }
 
-.achievements-section ul {
-  list-style: none;
-  padding: 0;
-  font-size: clamp(1rem, 2.5vw, 1.2rem);
-  max-width: 800px;
+.timeline {
+  position: relative;
+  max-width: 1000px;
   margin: 0 auto;
-  color: #e0e0ff;
+  padding: 20px 0;
 }
 
-.achievements-section li {
-  margin: 15px 0;
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  background: var(--light-purple);
+  transform: translateX(-50%);
+  z-index: 1;
 }
 
-/* === Animation === */
-@keyframes fadeIn {
-  from {
+.timeline-card {
+  width: 42%;
+  background: var(--card-bg);
+  border-radius: 20px;
+  margin: 30px 0;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(143, 158, 255, 0.1);
+  animation: fadeInUp 0.8s ease forwards;
+  opacity: 0;
+  color: var(--text-light);
+  z-index: 2;
+}
+
+.timeline-card.left {
+  left: 0;
+  transform: translateX(-8%);
+}
+
+.timeline-card.right {
+  left: 58%;
+  transform: translateX(0%);
+}
+
+.card-header {
+  font-weight: bold;
+  color: white;
+  padding: 10px 20px;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 50px;
+  font-size: 1rem;
+}
+
+.card-body {
+  padding: 20px;
+  text-align: left;
+}
+
+.card-body p {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  color: var(--text-light);
+}
+
+.year {
+  display: block;
+  font-weight: bold;
+  color: var(--light-purple);
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+/* Header gradient colors */
+.purple {
+  background: linear-gradient(45deg, #6c4baf, #8f9eff);
+}
+.violet {
+  background: linear-gradient(45deg, #7c3aed, #c084fc);
+}
+.indigo {
+  background: linear-gradient(45deg, #6366f1, #818cf8);
+}
+.pink {
+  background: linear-gradient(45deg, #ec4899, #f472b6);
+}
+.blue {
+  background: linear-gradient(45deg, #3b82f6, #60a5fa);
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  0% {
     opacity: 0;
     transform: translateY(30px);
   }
-  to {
+  100% {
     opacity: 1;
-    transform: translateY(0px);
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .timeline-card {
+    width: 85%;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    margin: 20px auto;
+  }
+
+  .timeline::before {
+    left: 20px;
   }
 }
 

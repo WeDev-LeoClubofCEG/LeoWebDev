@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import './Gallery.css';
+import bg1 from '../assets/bg.jpg'; 
 
 const imageModules = import.meta.glob('../assets/gallery/*.{jpg,jpeg,png,webp}', {
   eager: true,
@@ -31,7 +32,17 @@ const Gallery = () => {
   };
 
   return (
-    <section className={`gallery-section ${showAll ? 'fade-in' : 'fade-out'}`}>
+    <section
+  className={`gallery-section ${showAll ? 'fade-in' : 'fade-out'}`}
+  style={{
+    backgroundImage: `linear-gradient(rgba(30,26,58,0.9), rgba(30,26,58,0.9)), url(${bg1})`,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundAttachment: 'fixed'
+  }}
+>
+
+      
       <h2>Gallery</h2>
 
       {!showAll ? (

@@ -1,0 +1,235 @@
+:root {
+  --primary-bg: #1e1a3a;
+  --card-bg: #2d245c;
+  --accent: #7f5af0;
+  --light-accent: #d9b3ff;
+  --text-light: #ffffff;
+  --text-muted: #bbbbdd;
+  --glow: rgba(127, 90, 240, 0.5);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--primary-bg);
+}
+
+.events-page {
+  display: flex;
+  width: 100%;
+  background-color: var(--primary-bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: transform 0.3s ease;
+}
+
+/* ===================
+   Hamburger Button 
+   =================== */
+.sidebar-toggle {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1100;
+  height: 70px;
+  width: 50px;
+  font-size: 1.5rem;
+  color: var(--light-accent);
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  justify-content: center;
+  align-items: center;
+  outline: none;
+}
+
+/* Remove yellow border on click/focus */
+.sidebar-toggle:focus {
+  outline: none;
+  box-shadow: none;
+  border: none;
+}
+
+
+
+/* ===================
+   Sidebar
+   =================== */
+.events-sidebar {
+  width: 320px;
+  background-color: var(--card-bg);
+  padding: 2rem 1.5rem;
+  position: fixed;
+  top: 70px; /* below navbar */
+  left: 0;
+  bottom: 0;
+  height: calc(100vh - 70px);
+  z-index: 1000;
+  overflow-y: auto;
+  box-shadow: 2px 0 12px var(--glow);
+  transition: transform 0.3s ease;
+  
+}
+
+.events-sidebar::-webkit-scrollbar {
+  display: none;
+}
+.events-sidebar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.events-sidebar h2 {
+  color: var(--light-accent);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  text-align: center;
+  color: var(--light-accent);
+  font-family: 'Cinzel', serif;
+}
+
+.events-sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.events-sidebar li {
+  margin-bottom: 1.2rem;
+}
+
+.events-sidebar a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 0.75rem 1.25rem;
+  display: block;
+  border-radius: 8px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.events-sidebar a:hover,
+.events-sidebar a.active {
+  background-color: var(--light-accent);
+  color: var(--primary-bg);
+}
+
+/* ===================
+   Content
+   =================== */
+.events-content {
+  margin-left: 320px;
+  padding: 2rem;
+  color: var(--text-light);
+  width: calc(100% - 320px);
+  transition: margin 0.3s ease;
+}
+
+.events-heading {
+  font-size: 2.5rem;
+  text-align: center;
+  margin: 3rem 0 2rem;
+  color: var(--light-accent);
+  font-family: 'Cinzel', serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+}
+
+.event-card {
+  background-color: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  margin-bottom: 3rem;
+  box-shadow: 0 0 20px var(--glow);
+  scroll-margin-top: 140px;
+}
+
+.event-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.event-img {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 0.8rem;
+  box-shadow: 0 0 10px var(--glow);
+}
+
+
+.event-details h2 {
+  color: var(--light-accent);
+  margin-bottom: 0.5rem;
+}
+
+.event-details p {
+  color: var(--text-light);
+  line-height: 1.6;
+  text-align: justify;
+}
+
+/* ===================
+   Mobile Responsive
+   =================== */
+@media (max-width: 768px) {
+  .sidebar-toggle {
+    display: block;
+  }
+
+  .events-sidebar {
+    transform: translateX(-100%);
+    width: 280px;
+    height: calc(100vh - 70px);
+    top: 70px;
+    padding: 1.5rem;
+  }
+
+  .events-page.sidebar-open .events-sidebar {
+    transform: translateX(0%);
+  }
+
+  .events-content {
+    margin-left: 0;
+    width: 100%;
+    padding: 1.5rem;
+    padding-top: 90px;
+  }
+
+  .events-heading {
+    font-size: 2rem;
+  }
+
+  .event-card {
+    padding: 1rem;
+  }
+
+  .event-details p {
+    font-size: 0.95rem;
+  }
+
+  .event-img {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .events-heading {
+    font-size: 1.6rem;
+  }
+
+  .events-sidebar h2 {
+    font-size: 1.6rem;
+  }
+
+  .events-sidebar a {
+    font-size: 1rem;
+    padding: 0.5rem 0.8rem;
+  }
+}

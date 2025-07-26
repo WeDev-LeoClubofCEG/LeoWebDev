@@ -20,8 +20,7 @@ const Navbar = () => {
       <div className={`nav-links ${menuOpen ? "active" : ""}`}>
         <NavLink to="/" onClick={closeMenu} end>Home</NavLink>
         <NavLink to="/about" onClick={closeMenu}>About Us</NavLink>
-        <NavLink to="/events" onClick={closeMenu}>Events</NavLink>
-        <NavLink to="/activities" onClick={closeMenu}>Activities</NavLink>
+        <NavLink to="/events" onClick={closeMenu}>Events & Activities</NavLink>
         <NavLink to="/question-bank" onClick={closeMenu}>Question Bank</NavLink>
         <NavLink to="/our-team" onClick={closeMenu}>Our Team</NavLink>
         <NavLink to="/library" onClick={closeMenu}>Library</NavLink>
