@@ -57,7 +57,7 @@ const OurTeam = () => {
         {boardMembers.map((member, index) => (
           <div className="team-card" key={index}>
             <img src={member.src} alt={member.name} className="team-img" />
-            <h3 className="team-name">{member.name}</h3>
+            <h3 className="team-name">LEO {member.name}</h3>
             <p className="team-role">{member.role}</p>
           </div>
         ))}
@@ -68,7 +68,7 @@ const OurTeam = () => {
         {deputyDirectors.map((member, index) => (
           <div className="team-card" key={index}>
             <img src={member.src} alt={member.name} className="team-img" />
-            <h3 className="team-name">{member.name}</h3>
+            <h3 className="team-name">LEO {member.name}</h3>
             <p className="team-role">{member.role}</p>
           </div>
         ))}
