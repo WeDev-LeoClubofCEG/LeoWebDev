@@ -69,7 +69,8 @@ const Home = () => {
       <section className="leo-typewriter-section">
         <canvas id="leo-particle-canvas"></canvas>
         <div className="leo-typewriter">
-    <h1>LEO Club of CEG</h1>
+   <h1 className="silver-neon-title">LEO CLUB OF CEG</h1>
+
   <p className="leo-subtitle">Leadership Experience Opportunity</p>
 </div>
 
@@ -78,11 +79,12 @@ const Home = () => {
       <section className="purpose-section">
         <div className="purpose-content">
           <h1>Empowering Change Through Innovation</h1><br />
-          <h4>"Leadership is not a position or a title; it is an action and an example."</h4><br />
+          <h4><span className="glow-line">"Leadership is not a position or a title; it is an action and an example."</span></h4>
+          <br />
           <p>
-            LEO Club of CEG is a student body of College of Engineering Guindy, which endeavours to enhance the leadership skills of students by providing them various opportunities and experiences for their overall development. The motto of our club is “Leadership, Experience and Opportunity”; the club improves the leadership and professional skills of students in addition to moulding them into responsible individuals.<br /><br />
-            Our club organizes various events that fosters the spirit of social responsibility among students; the major events include THULIR and VIDIYAL. Our club has rendered its service to the society by adopting SURYA NAGAR, a slum area near Kotturpuram, Chennai. Free tuitions are given to the children of SURYA NAGAR to help fulfil their dream of acing the UPSC Civil Services Examinations. The most notable programme of our club is the free UPSC COACHING CLASSES conducted for the students of CEG, in association with ARAM IAS ACADEMY; the count of students attending these classes is increasing year-after-year.<br /><br />
-            LEO Club of CEG, under the patronage of its parent club, Lions Club of South Madras, is one among the oldest functioning clubs of our college. Lions Club of South Madras is a social, non-profit organization whose aim is to meet the needs of communities. Our club is able to conduct various successful events with the support and encouragement from the parent club. In addition to the other events, our club also conducts LEO UTSAV, a fest of cultural and extra-curricular fun activities, which is organized and conducted by the students of CEG; the funds raised through this event is distributed among people requiring help in an effort to fulfil their needs.
+            <strong>LEO Club of CEG</strong> is a student body of <strong>College of Engineering Guindy</strong>, which endeavours to enhance the leadership skills of students by providing them various opportunities and experiences for their overall development. The motto of our club is <strong>“Leadership, Experience and Opportunity”;</strong> the club improves the leadership and professional skills of students in addition to moulding them into responsible individuals.<br /><br />
+            Our club organizes various events that fosters the spirit of social responsibility among students; the major events include <strong>THULIR</strong> and <strong>VIDIYAL</strong>. Our club has rendered its service to the society by adopting <strong>SURYA NAGAR</strong>, a slum area near Kotturpuram, Chennai. Free tuitions are given to the children of SURYA NAGAR to help fulfil their dream of acing the <strong>UPSC Civil Services Examinations</strong>. The most notable programme of our club is the free <strong>UPSC COACHING CLASSES</strong> conducted for the students of CEG, in association with <strong>ARAM IAS ACADEMY</strong>; the count of students attending these classes is increasing year-after-year.<br /><br />
+            <strong>LEO Club of CEG</strong>, under the patronage of its parent club,<strong> Lions Club of South Madras</strong>, is one among the oldest functioning clubs of our college. <strong>Lions Club of South Madras</strong> is a social, non-profit organization whose aim is to meet the needs of communities. Our club is able to conduct various successful events with the support and encouragement from the parent club. In addition to the other events, our club also conducts <strong>LEO UTSAV</strong>, a fest of cultural and extra-curricular fun activities, which is organized and conducted by the students of CEG; the funds raised through this event is distributed among people requiring help in an effort to fulfil their needs.
           </p>
         </div>
       </section>

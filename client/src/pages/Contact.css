@@ -13,10 +13,16 @@
               url('../assets/bg.jpg') no-repeat center center fixed;
   background-size: cover;
   color: var(--text-light);
-  padding: 3rem 1rem;
   min-height: 100vh;
   box-sizing: border-box;
   font-family: "Segoe UI", sans-serif;
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  background-color: var(--primary-bg);
+  color: var(--text-light);
+  padding: 3rem 2rem;
+  z-index: 0;
 }
 
 .contact-title {
@@ -94,4 +100,13 @@
   .map-container, .contact-details {
     flex: 1;
   }
+}
+.particle-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
 }

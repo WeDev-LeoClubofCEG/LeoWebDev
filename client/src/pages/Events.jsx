@@ -1,13 +1,14 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './Events.css';
+
 const galleryImages = import.meta.glob('../assets/gallery/*.{jpg,jpeg,png}', {
   eager: true,
-  import: 'default'
+  import: 'default',
 });
 
 const imageMap = {};
 for (const path in galleryImages) {
-  const fileName = path.split('/').pop(); // get '5s1.jpg'
+  const fileName = path.split('/').pop();
   imageMap[fileName] = galleryImages[path];
 }
 
@@ -52,7 +53,7 @@ const eventsData = [
     id: 'gd',
     title: 'Group Discussions',
     description: `As part of our continuous efforts to support UPSC aspirants within our college, the Leo Club of CEG organized weekly Group Discussion (GD) sessions focused on current affairs and critical issues. These sessions helped participants improve their articulation, critical thinking, and confidence. Each session involved pre-selected topics, followed by structured discussions moderated by peers or seniors. Constructive feedback and collaborative insights made the discussions enriching for everyone involved. It also helped build a sense of community among aspirants, motivating them to stay informed and committed to their goals.`,
-    images: ['gd1.png', 'gd2.png'],
+    images: ['gd1.png', 'gd2.png','gd3.jpg', 'gd4.jpg'],
   },
   {
     id: 'utsav',
@@ -109,55 +110,116 @@ Vidiyal'25 embodied the joy of giving and the impact of kindness. For the childr
   },
 ];
 
-
 const Events = () => {
-  const [activeId, setActiveId] = useState('5s');
+  const [selectedImage, setSelectedImage] = useState(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [imageList, setImageList] = useState([]);
+  const [fadeKey, setFadeKey] = useState(0);
+  const [activeId, setActiveId] = useState(eventsData[0].id);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
   const sectionRefs = useRef({});
 
+  const touchStartX = useRef(null);
+  const touchEndX = useRef(null);
+
+  const openModal = (images, index) => {
+    setImageList(images);
+    setSelectedImage(images[index]);
+    setCurrentIndex(index);
+    setFadeKey(prev => prev + 1);
+  };
+
+  const closeModal = () => {
+    setSelectedImage(null);
+    setImageList([]);
+    setCurrentIndex(0);
+  };
+
+  const showPrev = () => {
+    if (currentIndex > 0) {
+      const newIndex = currentIndex - 1;
+      setSelectedImage(imageList[newIndex]);
+      setCurrentIndex(newIndex);
+      setFadeKey(prev => prev + 1);
+    }
+  };
+
+  const showNext = () => {
+    if (currentIndex < imageList.length - 1) {
+      const newIndex = currentIndex + 1;
+      setSelectedImage(imageList[newIndex]);
+      setCurrentIndex(newIndex);
+      setFadeKey(prev => prev + 1);
+    }
+  };
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.changedTouches[0].screenX;
+  };
+
+  const handleTouchEnd = (e) => {
+    touchEndX.current = e.changedTouches[0].screenX;
+    handleSwipe();
+  };
+
+  const handleSwipe = () => {
+    const threshold = 50;
+    const diff = touchStartX.current - touchEndX.current;
+    if (diff > threshold) showNext();
+    else if (diff < -threshold) showPrev();
+  };
+
   useEffect(() => {
-    const observerOptions = {
-      root: null,
-      rootMargin: '0px 0px -60% 0px',
-      threshold: 0,
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') closeModal();
     };
+    window.addEventListener('keydown', handleEsc);
+    return () => window.removeEventListener('keydown', handleEsc);
+  }, []);
 
-    const observerCallback = (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveId(entry.target.id);
-        }
-      });
+  useEffect(() => {
+    const handleKeyPress = (e) => {
+      if (!selectedImage) return;
+      if (e.key === 'ArrowLeft') showPrev();
+      else if (e.key === 'ArrowRight') showNext();
     };
+    window.addEventListener('keydown', handleKeyPress);
+    return () => window.removeEventListener('keydown', handleKeyPress);
+  }, [selectedImage, currentIndex, imageList]);
 
-    const observer = new IntersectionObserver(observerCallback, observerOptions);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) setActiveId(entry.target.id);
+        });
+      },
+      { rootMargin: '-40% 0px -60% 0px' }
+    );
 
-    Object.values(sectionRefs.current).forEach((section) => {
-      if (section) observer.observe(section);
+    eventsData.forEach(event => {
+      const ref = sectionRefs.current[event.id];
+      if (ref) observer.observe(ref);
     });
 
     return () => observer.disconnect();
   }, []);
 
-  const toggleSidebar = () => {
-    setSidebarOpen((prev) => !prev);
-  };
-
   return (
     <div className={`events-page ${sidebarOpen ? 'sidebar-open' : ''}`}>
-      {/* Hamburger for mobile */}
-      <button className="sidebar-toggle" onClick={toggleSidebar}>
-        {sidebarOpen ? '<' : '>'}
+      <button className="sidebar-toggle" onClick={() => setSidebarOpen(!sidebarOpen)}>
+        ☰
       </button>
 
       <aside className="events-sidebar">
         <ul>
-          {eventsData.map((event) => (
+          {eventsData.map(event => (
             <li key={event.id}>
               <a
                 href={`#${event.id}`}
                 className={activeId === event.id ? 'active' : ''}
-                onClick={() => setSidebarOpen(false)} // auto-close on mobile
+                onClick={() => setSidebarOpen(false)}
               >
                 {event.title}
               </a>
@@ -166,25 +228,24 @@ const Events = () => {
         </ul>
       </aside>
 
-      <main className="events-content">
-        <h1 className="events-heading">Our Events and Activities</h1>
-        {eventsData.map((event) => (
+      <div className="events-content">
+        <h1 className="events-heading">Our Events</h1>
+        {eventsData.map((event, i) => (
           <section
-            ref={(el) => (sectionRefs.current[event.id] = el)}
-            className="event-card"
-            id={event.id}
             key={event.id}
+            id={event.id}
+            ref={el => (sectionRefs.current[event.id] = el)}
+            className="event-card"
           >
-            <div className="event-details">
-              <h2>{event.title}</h2>
-            </div>
+            <h2 className="event-title">{event.title}</h2>
             <div className="event-images">
-              {event.images.map((img, idx) => (
+              {event.images.map((imgName, j) => (
                 <img
-                  key={idx}
-                  src={imageMap[img]}
-                  alt={`${event.title} ${idx + 1}`}
+                  src={imageMap[imgName]}
+                  alt=""
                   className="event-img"
+                  key={j}
+                  onClick={() => openModal(event.images, j)}
                 />
               ))}
             </div>
@@ -193,7 +254,37 @@ const Events = () => {
             </div>
           </section>
         ))}
-      </main>
+      </div>
+
+      {selectedImage && (
+        <div
+          className="fullscreen-modal"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          <div className="modal-content">
+            <img
+              key={fadeKey}
+              src={imageMap[selectedImage]}
+              alt="Zoomed"
+              className="fade-image"
+            />
+            <button className="close-btn" onClick={closeModal}>
+              ×
+            </button>
+            {currentIndex > 0 && (
+              <button className="modal-arrow left" onClick={showPrev}>
+                ‹
+              </button>
+            )}
+            {currentIndex < imageList.length - 1 && (
+              <button className="modal-arrow right" onClick={showNext}>
+                ›
+              </button>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

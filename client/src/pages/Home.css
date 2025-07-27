@@ -131,6 +131,19 @@ body {
   color: #d3d3f3;
   text-align: justify;
 }
+.glow-line {
+  color: #eaeaff; /* very light silver-violet */
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-shadow:
+    0 0 2px #d0d0ff,
+    0 0 4px #b0b0ff;
+}
+/*==Bold everying ==*/
+strong {
+  color: #f0f0ff;
+  font-weight: 600;
+}
 
 /* === Gallery Section === */
 .gallery-section {
@@ -336,3 +349,79 @@ body {
     gap: 15px;
   }
 }
+.silver-neon-title {
+  color: #f0f0f0;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 900;
+  text-align: center;
+  text-transform: uppercase;
+  
+  /* Silver glow with gradient and clarity */
+  text-shadow:
+    0 0 2px #f5f5f5,
+    0 0 5px #cfcfcf,
+    0 0 10px #bfbfbf,
+    0 0 20px #9f9f9f,
+    0 0 40px #7f7f7f,
+    0 0 80px #5f5f5f;
+  
+  animation: silverFlicker 1.2s infinite alternate;
+}
+
+@keyframes silverFlicker {
+  0% {
+    opacity: 1;
+    text-shadow:
+      0 0 2px #f5f5f5,
+      0 0 5px #cfcfcf,
+      0 0 10px #bfbfbf,
+      0 0 20px #9f9f9f,
+      0 0 40px #7f7f7f,
+      0 0 80px #5f5f5f;
+  }
+  100% {
+    opacity: 0.85;
+    text-shadow:
+      0 0 1px #f5f5f5,
+      0 0 3px #cfcfcf,
+      0 0 6px #bfbfbf,
+      0 0 12px #9f9f9f,
+      0 0 24px #7f7f7f,
+      0 0 40px #5f5f5f;
+  }
+}
+.purple-neon-title {
+  font-size: 3rem;
+  color: #dcd0ff; /* Light purple text */
+  text-align: center;
+  margin-top: 50px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow:
+    0 0 2px #9b59b6,
+    0 0 4px #9b59b6,
+    0 0 6px #8e44ad;
+}
+.silver-neon-title {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  color: #f5f5f5;  /* crisp silver-white */
+  text-align: center;
+  margin-top: 50px;
+  font-weight: bold;
+  letter-spacing: 2px;
+
+  /* Minimal, sharp glow—no blur radius so text stays sharp */
+  text-shadow:
+    0 0 0px #ccc,
+    0 0 1px #ddd,
+    0 0 2px #eee;
+  
+  transition: text-shadow 0.5s ease;
+}
+
+.silver-neon-title:hover {
+  text-shadow: none; /* fade glow on hover */
+}
+
+
+

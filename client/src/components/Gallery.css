@@ -5,9 +5,19 @@
   color: #fff;
   text-align: center;
   padding: 2rem 1rem;
-  min-height: fit-content;
-  overflow: hidden;
+  min-height: 100vh;
+  overflow: visible;
 }
+
+/* --- Gallery Header --- */
+.gallery-heading {
+  font-family:'Lucida Console, monospace';
+  font-size: 2.2rem; /* Adjust this to be between h2 and h1 */
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
 
 /* --- 3D Coverflow Layout --- */
 .coverflow-container {
@@ -56,20 +66,43 @@
 }
 
 /* --- View All Button --- */
+/* --- View All Button Styling with Glow --- */
 .view-all-btn {
-  margin-top: 2rem;
-  padding: 0.75rem 1.5rem;
-  font-size: 1rem;
-  border: none;
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
   background-color: #5c5cff;
   color: white;
+  padding: 10px 22px;
+  border: none;
   border-radius: 8px;
+  font-size: 16px;
   cursor: pointer;
-  transition: background 0.3s ease;
+  z-index: 5;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  animation: glowPulse 1.5s infinite ease-in-out;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
 }
+
 .view-all-btn:hover {
   background-color: #7a7aff;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.8),
+              0 0 40px rgba(255, 255, 255, 0.6);
 }
+
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(255, 255, 255, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+  }
+}
+
 
 /* --- Tile View --- */
 .tile-grid {
@@ -135,3 +168,86 @@
     transform: translateX(150px) rotateY(-30deg) scale(0.8);
   }
 }
+/* --- Navigation Arrows --- */
+.gallery-container {
+  position: relative;
+  width: 100%;
+  padding: 2rem 0;
+}
+
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  background: #222;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: 10px;
+  cursor: pointer;
+  z-index: 10;
+  opacity: 0.8;
+  transition: all 0.25s ease;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.gallery-arrow:hover {
+  background: #444;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+}
+
+.gallery-arrow.left {
+  left: 10px;
+}
+
+.gallery-arrow.right {
+  right: 10px;
+}
+
+.coverflow-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.coverflow-wrapper .gallery-arrow {
+  position: static;
+  margin: 0 1rem;
+}
+/* --- Close Button (in Tile View) --- */
+.close-btn {
+  position: fixed;
+  top: 20px;
+  right: 30px;
+  font-size: 38px;
+  background: transparent;
+  color: white;
+  border: none;
+  cursor: pointer;
+  z-index: 1000;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.7),
+               0 0 12px rgba(255, 255, 255, 0.5);
+  transition: transform 0.2s ease, text-shadow 0.3s ease;
+}
+
+.close-btn:hover {
+  transform: scale(1.15);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.85),
+               0 0 18px rgba(255, 255, 255, 0.6);
+}
+@media (max-width: 768px) {
+  .close-btn {
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.5rem;
+  }
+}
+
+
+
+

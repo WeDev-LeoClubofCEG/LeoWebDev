@@ -3,9 +3,15 @@
     url('../assets/bg.jpg') no-repeat center center fixed;
   background-size: cover;
   min-height: 100vh;
-  padding: 4rem 2rem;
   color: var(--text-light);
   font-family: "Poppins", sans-serif;
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  background-color: var(--primary-bg);
+  color: var(--text-light);
+  padding: 3rem 2rem;
+  z-index: 0;
 }
 
 .aboutus-title {
@@ -42,4 +48,13 @@
 .aboutus-container em {
   color: var(--accent);
   font-style: italic;
+}
+.particle-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
 }
