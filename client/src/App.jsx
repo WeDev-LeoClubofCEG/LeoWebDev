@@ -30,7 +30,7 @@ const App = () => {
     }
   }, []);
 
-  if (!launchReady) {return <CountdownPage onFinish={() => setLaunchReady(true)} />;}
+  //if (!launchReady) {return <CountdownPage onFinish={() => setLaunchReady(true)} />;}
 
   return (
     <Router>
