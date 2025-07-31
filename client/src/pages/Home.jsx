@@ -71,7 +71,7 @@ const Home = () => {
       <section className="leo-typewriter-section">
         <canvas id="leo-particle-canvas"></canvas>
         <div className="leo-typewriter">
-   <h1 className="silver-neon-title">LEO CLUB OF CEG</h1>
+   <h1 className="gradient-blue-purple-shiny">LEO CLUB OF CEG</h1>
 
   <p className="leo-subtitle">Leadership Experience Opportunity</p>
 </div>

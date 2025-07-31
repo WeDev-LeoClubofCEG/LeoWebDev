@@ -17,6 +17,7 @@ const App = () => {
   const [launchReady, setLaunchReady] = useState(false);
 
   useEffect(() => {
+    document.title = "Leo Club Of CEG";
     const now = new Date();
     const target = new Date();
     const currentDay = now.getDay();

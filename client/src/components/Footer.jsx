@@ -45,11 +45,11 @@ const Footer = () => {
       </div>
 
       {/* ✅ Centered Quick Links below both columns */}
-      <div className="footer-links-centered">
+      {/*<div className="footer-links-centered">
         <a href="/events">Events and Activities</a>
         <a href="/our-team">Our Team</a>
         <a href="/contact">Contact</a>
-      </div>
+      </div>*/}
 
       <hr className="footer-divider" />
 
