@@ -211,7 +211,7 @@ const Events = () => {
   return (
     <div className={`events-page ${sidebarOpen ? 'sidebar-open' : ''}`}>
       <button className="sidebar-toggle" onClick={() => setSidebarOpen(!sidebarOpen)}>
-        ☰
+        ‹
       </button>
 
       <aside className="events-sidebar">
