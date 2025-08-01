@@ -3,8 +3,10 @@ import './Events.css';
 
 const galleryImages = import.meta.glob('../assets/gallery/*.{jpg,jpeg,png}', {
   eager: true,
+  query: '?url',
   import: 'default',
 });
+
 
 const imageMap = {};
 for (const path in galleryImages) {

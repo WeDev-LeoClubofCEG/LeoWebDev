@@ -4,8 +4,10 @@ import bg1 from '../assets/bg.jpg';
 
 const imageModules = import.meta.glob('../assets/gallery/*.{jpg,jpeg,png,webp}', {
   eager: true,
-  as: 'url',
+  query: '?url',
+  import: 'default',
 });
+
 const images = Object.values(imageModules).map((url) => ({ url }));
 
 const Gallery = () => {

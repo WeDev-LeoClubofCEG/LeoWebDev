@@ -1,0 +1,164 @@
+/* CountdownPage.css */
+
+:root {
+  --primary-bg: #1e1a3a;
+  --card-bg: #2d245c;
+  --accent: #7f5af0;
+  --light-accent: #d9b3ff;
+  --text-light: #ffffff;
+  --text-muted: #bbbbdd;
+  --glow: rgba(127, 90, 240, 0.4);
+}
+/* Add to CountdownPage.css */
+
+.leo-logo {
+  width: 100px;
+  height: auto;
+  margin-bottom: 1rem;
+  animation: fadeIn 1s ease-in-out;
+  filter: drop-shadow(0 0 10px var(--glow));
+}
+
+.club-name {
+  font-size: 1.5rem;
+  color: var(--light-accent);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.countdown-container {
+  background: linear-gradient(rgba(30, 26, 58, 0.88), rgba(30, 26, 58, 0.88)),
+              url('../assets/bg.jpg') no-repeat center center fixed;
+  background-size: cover;
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: var(--text-light);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.countdown-content {
+  background: var(--card-bg);
+  padding: 3rem 2rem;
+  border-radius: 20px;
+  box-shadow: 0 0 30px var(--glow);
+  animation: fadeIn 1.5s ease-in-out, pulseGlow 6s ease-in-out infinite;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: bold;
+  color: var(--light-accent);
+  margin-bottom: 1rem;
+  text-shadow: 0 0 8px var(--accent);
+}
+
+.timer {
+  font-size: 2rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: var(--text-light);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 20px var(--glow);
+  }
+  50% {
+    box-shadow: 0 0 35px var(--accent);
+  }
+  100% {
+    box-shadow: 0 0 20px var(--glow);
+  }
+}
+
+/* Optional: Add subtle background animation */
+.animated-bg {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, var(--accent) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.05;
+  animation: moveBg 60s linear infinite;
+  z-index: 0;
+}
+
+@keyframes moveBg {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(50px, 50px);
+  }
+}
+/* === Background Enhancements === */
+
+/* Floating particles */
+.particle-layer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--light-accent);
+  animation: floatUp linear infinite;
+  opacity: 0.2;
+  filter: blur(1px);
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) scale(0.5);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Radial glow center background */
+.glow-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(127, 90, 240, 0.2), transparent 60%);
+  z-index: 0;
+}
+
+/* Additional overlay gradient */
+.gradient-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, rgba(127, 90, 240, 0.05), rgba(255, 255, 255, 0.01));
+  z-index: 0;
+  pointer-events: none;
+}
