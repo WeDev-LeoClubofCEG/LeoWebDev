@@ -26,7 +26,9 @@ const parseImageData = (imageModules) =>
   Object.entries(imageModules)
     .map(([path, src]) => {
       const fileName = path.split("/").pop();
-      const match = fileName.match(/^(\d+)_([\w\s]+)_([\w\s]+)_?\.(jpg|jpeg|png)$/i);
+      const match = fileName.match(
+        /^(\d+)_([\w\s]+)_([\w\s]+)_?\.(jpg|jpeg|png)$/i
+      );
       if (!match) return null;
 
       const position = parseInt(match[1], 10);
@@ -135,10 +137,14 @@ const OurTeam = () => {
       {/* Canvas Background */}
       <canvas ref={canvasRef} className="particle-canvas"></canvas>
 
-      <h1 className="team-heading">Board of Directors 2025-26</h1>
+      <h1 className="team-heading">Board of Directors 2026-27</h1>
       <div className="team-grid">
         {boardMembers.map((member, index) => (
-          <div className="team-card" key={index} onClick={() => handleClick(member)}>
+          <div
+            className="team-card"
+            key={index}
+            onClick={() => handleClick(member)}
+          >
             <img src={member.src} alt={member.name} className="team-img" />
             <h3 className="team-name">LEO {member.name}</h3>
             <p className="team-role">{member.role}</p>
@@ -146,10 +152,14 @@ const OurTeam = () => {
         ))}
       </div>
 
-      <h1 className="team-heading">Deputy Directors 2025-26</h1>
+      <h1 className="team-heading">Deputy Directors 2026-27</h1>
       <div className="team-grid">
         {deputyDirectors.map((member, index) => (
-          <div className="team-card" key={index} onClick={() => handleClick(member)}>
+          <div
+            className="team-card"
+            key={index}
+            onClick={() => handleClick(member)}
+          >
             <img src={member.src} alt={member.name} className="team-img" />
             <h3 className="team-name">LEO {member.name}</h3>
             <p className="team-role">{member.role}</p>
@@ -159,9 +169,18 @@ const OurTeam = () => {
 
       {selectedMember && (
         <div className="member-detail-overlay" onClick={handleClose}>
-          <div className="member-detail-card" onClick={(e) => e.stopPropagation()}>
-            <button className="close-btn" onClick={handleClose}>×</button>
-            <img src={selectedMember.src} alt={selectedMember.name} className="detail-img" />
+          <div
+            className="member-detail-card"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button className="close-btn" onClick={handleClose}>
+              ×
+            </button>
+            <img
+              src={selectedMember.src}
+              alt={selectedMember.name}
+              className="detail-img"
+            />
             <h2>LEO {selectedMember.name}</h2>
             <h4 className="detail-role">{selectedMember.role}</h4>
           </div>
