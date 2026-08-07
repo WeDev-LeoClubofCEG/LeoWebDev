@@ -12,6 +12,7 @@ for (const path in galleryImages) {
   const fileName = path.split("/").pop();
   imageMap[fileName] = galleryImages[path];
 }
+// added
 
 const eventsData = [
   {
