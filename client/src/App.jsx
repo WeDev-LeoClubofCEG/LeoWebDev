@@ -7,7 +7,7 @@ import CountdownPage from "./components/CountdownPage.jsx"; // new import
 import Home from "./pages/Home";
 import AboutUs from "./pages/AboutUs";
 import Events from "./pages/Events";
-import QuestionBank from "./pages/QuestionBank";
+// import QuestionBank from "./pages/QuestionBank";
 import OurTeam from "./pages/OurTeam";
 import Library from "./pages/Library";
 import Contact from "./pages/Contact";
@@ -42,7 +42,7 @@ const App = () => {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<AboutUs />} />
           <Route path="/events" element={<Events />} />
-          <Route path="/question-bank" element={<QuestionBank />} />
+          {/* <Route path="/question-bank" element={<QuestionBank />} /> */}
           <Route path="/our-team" element={<OurTeam />} />
           <Route path="/library" element={<Library />} />
           <Route path="/contact" element={<Contact />} />
