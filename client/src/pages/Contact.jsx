@@ -91,22 +91,42 @@ const Contact = () => {
             <a href="mailto:leoclub.hr@gmail.com">leoclub.hr@gmail.com</a>
           </p>
           <p>
-            <strong>Address:</strong><br />
-            LEO Club of CEG<br />
-            College of Engineering Guindy<br />
-            Anna University<br />
+            <strong>Address:</strong>
+            <br />
+            LEO Club of CEG
+            <br />
+            College of Engineering Guindy
+            <br />
+            Anna University
+            <br />
             Chennai – 600025
           </p>
           <p>To contribute to our service, contact:</p>
-          <p><strong>LEO KAVIYA S</strong></p>
-          <p>96001 03203</p>
+          <p>
+            <strong>LEO KANISHKA K</strong>
+          </p>
+          <p>86107 49917</p>
 
           <div className="social-icons">
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-              <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram" />
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="https://cdn-icons-png.flaticon.com/512/174/174855.png"
+                alt="Instagram"
+              />
             </a>
-            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
-              <img src="https://cdn-icons-png.flaticon.com/512/145/145802.png" alt="Facebook" />
+            <a
+              href="https://facebook.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="https://cdn-icons-png.flaticon.com/512/145/145802.png"
+                alt="Facebook"
+              />
             </a>
           </div>
         </div>
